@@ -1,12 +1,17 @@
 {
-  "kind": "card",
-  "id": "hello-card",
-  "title": "Hello from A2UI",
-  "body": "This card is rendered by a2tea. Press any key to quit.",
-  "buttons": [
-    {
-      "id": "ok",
-      "label": "OK"
-    }
-  ]
+  "version": "v0.9",
+  "updateComponents": {
+    "surfaceId": "hello_surface",
+    "components": [
+      {"id": "root", "component": "Card", "child": "body"},
+      {"id": "body", "component": "Column", "children": ["greeting", "subtitle", "actions"]},
+      {"id": "greeting", "component": "Text", "text": "Hello from A2UI", "variant": "h1"},
+      {"id": "subtitle", "component": "Text", "text": "This surface is rendered by a2tea.", "variant": "body"},
+      {"id": "actions", "component": "Row", "children": ["ok_button", "cancel_button"], "justify": "spaceBetween"},
+      {"id": "ok_button", "component": "Button", "child": "ok_label", "variant": "primary", "action": {"event": {"name": "dismiss"}}},
+      {"id": "cancel_button", "component": "Button", "child": "cancel_label"},
+      {"id": "ok_label", "component": "Text", "text": "OK"},
+      {"id": "cancel_label", "component": "Text", "text": "Cancel"}
+    ]
+  }
 }
